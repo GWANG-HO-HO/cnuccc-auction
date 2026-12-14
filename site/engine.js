@@ -18,8 +18,6 @@ function service(s,id,serviceId,now){
  const p=s.players[id], v=s.services.find(x=>x.id===serviceId);
  if(!p||!v)err('섬김 항목을 확인하세요.');
  if(s.phase==='finished')err('경매가 종료되었습니다.');
- if(p.balance>=(s.phase==='bidding'?minimum(s):s.start))err('입찰 가능한 잔액이 남아 있습니다.');
- if(s.phase==='bidding'&&highest(s)?.playerId===id)err('현재 최고 입찰자는 신청할 수 없습니다.');
  if(s.pledges.some(x=>x.playerId===id&&x.serviceId===serviceId&&['recorded','approved','completed'].includes(x.status)))err('이미 신청한 섬김입니다.');
  if(p.balance+v.value>10000000)err('잔액 한도를 확인하세요.');
  p.balance+=v.value;
